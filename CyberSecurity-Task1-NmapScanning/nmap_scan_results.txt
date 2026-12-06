@@ -1,0 +1,54 @@
+OASIS INFOBYTE – SECURITY ANALYST INTERNSHIP
+TASK 1: BASIC NETWORK SCANNING WITH NMAP
+
+ENVIRONMENT
+Nmap version: 7.993
+Npcap version: 1.90
+Operating system: Windows 10
+Target: 127.0.0.1 (localhost)
+
+1. BASIC SCAN
+Command: nmap 127.0.0.1
+
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-06 14:04 +0530
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.00067s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE SERVICE
+135/tcp  open  msrpc
+445/tcp  open  microsoft-ds
+5357/tcp open  wsdapi
+
+Nmap done: 1 IP address (1 host up) scanned in 0.57 seconds
+
+2. SERVICE VERSION DETECTION
+Command: nmap -sV 127.0.0.1
+
+Recorded findings:
+- 135/tcp: Microsoft Windows RPC
+- 445/tcp: Microsoft-DS (version not identified)
+- 5357/tcp: WSDAPI
+- OS hint: Windows
+
+3. OPERATING SYSTEM DETECTION
+Command: nmap -O 127.0.0.1
+
+Recorded findings:
+- Device type: General purpose
+- OS estimate: Microsoft Windows 10
+- OS details estimate: Windows 10 1809–21H2
+- Network distance: 0 hops
+
+4. SECURITY OBSERVATIONS
+- Port 135 (MSRPC): Restrict access to trusted networks.
+- Port 445 (Microsoft-DS/SMB): Restrict file-sharing access and keep systems updated.
+- Port 5357 (WSDAPI): Restrict or disable device discovery if unnecessary.
+
+CONCLUSION
+The local Windows host was reachable. Three open TCP ports were identified:
+135, 445, and 5357. No vulnerability was confirmed by these scans.
+
+NOTE
+The basic scan transcript above reproduces the exact output pasted in chat.
+The service-version and OS-detection sections contain the findings recorded
+during the conversation, not full raw terminal transcripts.
